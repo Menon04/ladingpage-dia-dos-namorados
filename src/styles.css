@@ -1,0 +1,148 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cream: var(--cream);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-wine: var(--wine);
+  --color-sage: var(--sage);
+  --color-paper: var(--paper);
+
+  --font-hand: "Caveat", cursive;
+  --font-body: "Lato", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  --cream: oklch(0.97 0.022 80);
+  --paper: oklch(0.985 0.012 85);
+  --rose: oklch(0.76 0.075 20);
+  --rose-soft: oklch(0.88 0.045 25);
+  --wine: oklch(0.38 0.105 10);
+  --sage: oklch(0.74 0.035 135);
+
+  --background: var(--cream);
+  --foreground: oklch(0.28 0.04 20);
+  --card: var(--paper);
+  --card-foreground: oklch(0.28 0.04 20);
+  --popover: var(--paper);
+  --popover-foreground: oklch(0.28 0.04 20);
+  --primary: var(--wine);
+  --primary-foreground: var(--cream);
+  --secondary: var(--rose-soft);
+  --secondary-foreground: var(--wine);
+  --muted: oklch(0.94 0.018 70);
+  --muted-foreground: oklch(0.48 0.03 25);
+  --accent: var(--sage);
+  --accent-foreground: var(--wine);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0.025 60);
+  --input: oklch(0.9 0.025 60);
+  --ring: var(--rose);
+
+  --shadow-soft: 0 10px 30px -12px oklch(0.38 0.105 10 / 0.18);
+  --shadow-paper: 0 1px 2px oklch(0.38 0.105 10 / 0.08), 0 12px 28px -10px oklch(0.38 0.105 10 / 0.18);
+  --shadow-polaroid: 0 2px 4px oklch(0.2 0.05 20 / 0.1), 0 14px 30px -10px oklch(0.2 0.05 20 / 0.22);
+
+  --gradient-hero: linear-gradient(160deg, oklch(0.97 0.022 80) 0%, oklch(0.92 0.045 25) 55%, oklch(0.94 0.03 130) 100%);
+  --gradient-letter: linear-gradient(180deg, oklch(0.96 0.03 30) 0%, oklch(0.95 0.025 80) 100%);
+}
+
+.dark {
+  --background: var(--cream);
+  --foreground: oklch(0.28 0.04 20);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+}
+
+@utility font-hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-paper {
+  box-shadow: var(--shadow-paper);
+}
+@utility shadow-polaroid {
+  box-shadow: var(--shadow-polaroid);
+}
+@utility bg-gradient-hero {
+  background-image: var(--gradient-hero);
+}
+@utility bg-gradient-letter {
+  background-image: var(--gradient-letter);
+}
+
+@utility paper-texture {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(oklch(0.38 0.105 10 / 0.04) 1px, transparent 1px),
+    radial-gradient(oklch(0.38 0.105 10 / 0.03) 1px, transparent 1px);
+  background-size: 24px 24px, 40px 40px;
+  background-position: 0 0, 12px 12px;
+}
+
+@keyframes gentle-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility animate-rise {
+  animation: gentle-rise 0.9s ease-out both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
